@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /sex.html
+Sitemap: https://bakibar.ru/sitemap.xml

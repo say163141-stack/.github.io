@@ -1,265 +1,47 @@
-﻿<!DOCTYPE html>
-
-<html lang="ru"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>БакиБар — Марципан: Элегантность и Энергия</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "champagne": "#F5F2ED",
-                        "charcoal": "#1A1A1A",
-                        "gold": "#C5A059",
-                        "gold-muted": "#D9CDB8",
-                        "surface": "#FFFFFF",
-                        "primary": "#1A1A1A",
-                        "secondary": "#C5A059",
-                        "background": "#F5F2ED",
-                        "on-background": "#1A1A1A",
-                        "outline": "#D1CDC7"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0px",
-                        "lg": "0px",
-                        "xl": "0px",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "24px",
-                        "container-max": "1440px",
-                        "stack-md": "64px",
-                        "stack-lg": "120px",
-                        "gutter": "32px",
-                        "margin-desktop": "80px"
-                    },
-                    "fontFamily": {
-                        "display": ["Playfair Display", "serif"],
-                        "body": ["Manrope", "sans-serif"]
-                    }
-                },
-            },
-        }
-    </script>
-<style>
-        body { font-family: 'Manrope', sans-serif; background-color: #F5F2ED; color: #1A1A1A; }
-        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
-        .strikethrough-gold { position: relative; display: inline-block; }
-        .strikethrough-gold::after {
-            content: '';
-            position: absolute;
-            bottom: 0.2em;
-            left: -5%;
-            width: 110%;
-            height: 1px;
-            background-color: #C5A059;
-            transform: rotate(-1deg);
-        }
-        .editorial-shadow { box-shadow: 20px 20px 60px rgba(0,0,0,0.05); }
-    </style>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Марципан и инжир — батончик БакиБар</title>
+<meta name="description" content="Батончик БакиБар «Марципан и инжир»: Миндальная основа, инжир и папайя, горький шоколад без сахара. Десерт к кофе, когда нужна долгая работа за столом.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bakibar.ru/marcipan.html">
+<meta property="og:title" content="Марципан и инжир — батончик БакиБар">
+<meta property="og:description" content="Батончик БакиБар «Марципан и инжир»: Миндальная основа, инжир и папайя, горький шоколад без сахара. Десерт к кофе, когда нужна долгая работа за столом.">
+<meta property="og:image" content="https://bakibar.ru/images/packaging/bakibar-base.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 </head>
-<body class="antialiased selection:bg-gold selection:text-white">
-<!-- Header -->
-<header class="w-full border-b border-outline/30 bg-champagne/80 backdrop-blur-md sticky top-0 z-50">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 flex justify-between items-center">
-<a aria-label="БакиБар" class="text-3xl font-display font-bold tracking-tight text-charcoal" href="index.html">БакиБар</a>
-<nav class="hidden lg:flex items-center gap-10">
-<a class="text-[11px] uppercase tracking-[0.2em] font-semibold hover:text-gold transition-colors" href="index.html">Главная</a>
-<a class="text-[11px] uppercase tracking-[0.2em] font-semibold hover:text-gold transition-colors border-b border-gold" href="catalog.html">Каталог</a>
-<a class="text-[11px] uppercase tracking-[0.2em] font-semibold hover:text-gold transition-colors" href="about.html">О бренде</a>
-<a class="text-[11px] uppercase tracking-[0.2em] font-semibold hover:text-gold transition-colors" href="b2b.html">B2B</a>
-<a class="text-[11px] uppercase tracking-[0.2em] font-semibold hover:text-gold transition-colors" href="where-to-buy.html">Где купить</a>
-</nav>
-<button class="lg:hidden text-charcoal" onclick="openMobileMenu()">
-<span class="material-symbols-outlined">menu</span>
-</button>
-</div>
-</header>
-<main class="relative">
-<!-- Hero Section: Editorial Elegance -->
-<section class="min-h-screen flex flex-col lg:flex-row relative overflow-hidden">
-<!-- Left Side: Content & Image Overlap -->
-<div class="lg:w-3/5 flex flex-col justify-center px-margin-mobile md:px-margin-desktop py-stack-lg z-20">
-<div class="max-w-2xl">
-<span class="inline-block text-gold font-semibold tracking-[0.3em] uppercase text-[10px] mb-8 italic">Коллекция «Интеллект и Спокойствие»</span>
-<h1 class="text-5xl md:text-7xl font-display leading-[1.1] mb-10 text-charcoal">
-                    Марципан: Искусство <span class="italic">умного</span> перекуса.
-                </h1>
-<div class="flex flex-col md:flex-row gap-12 items-start">
-<div class="flex-1">
-<p class="text-lg leading-relaxed text-charcoal/80 mb-8 font-light">
-                            Мы создали не просто батончик, а ритуал ясности. В мире, который никогда не замолкает, Марципан БакиБар становится вашим тихим союзником. Это топливо для нейронов, облеченное в форму десерта.
-                        </p>
-<div class="flex gap-6 items-center">
-<a class="bg-charcoal text-white px-10 py-5 text-[12px] uppercase tracking-widest hover:bg-gold transition-all duration-500" href="b2b.html">Условия сотрудничества</a>
-<div class="h-[1px] w-12 bg-gold"></div>
-</div>
-</div>
-<!-- Overlapping Packaging Image -->
-<div class="relative w-48 md:w-64 -mt-12 lg:-mt-24 self-center lg:self-start">
-<img alt="Батончик Марципан" class="w-full transform hover:rotate-2 transition-transform duration-700 drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaMKDG1mWCvRDkq_jffGWByTm7tUZA98j9Emr4F_E9ZMrdNVQ_3lQvUfsAXIEoI-ieAo-jcg9ZTGkW6hA4Dacq_O4vwmqpYZqkK_PmnGwFha5TBHQPGQDMN-pqlZlVAab3o3JS4TD6JkRpMNjefoQADbgmSnFug87oAA4YH-t2ZL3Sv5k7w812PZyI1gKKQpD0Fg_DKmYZjZ1qN-3KxwYqutAXT0P8icAYFDQxU-jXa24xbDZ2K6mdnvgs3XClmV7ZeJ0P11ybjqVY"/>
-</div>
-</div>
-</div>
-</div>
-<!-- Right Side: Full Bleed Ingredients Image -->
-<div class="lg:w-2/5 relative h-[50vh] lg:h-auto order-first lg:order-last">
-<img alt="Ингредиенты" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLs4dDi2NkwCUkpKe94TNP4TcbszmX5JM1I6nvX1XqiunvaHhOcKt_hWFLcWxZ3kMrP3laEd2WNyfUS24HpDFYPXB7UTmfk_IDbIY7eu6X7I74ughPaBEmOpIwPKygD4eH4Gmo8S85C1hGkog1rrz-86d8OJeDhpdEyejdL6kjmaII73bCROUursUAVnCV0HRYeqfagrxZROIgoERwkSmU7fCBdUZLZG04Nzh_ra3TFcLF3E-fWOObgHwNQo"/>
-<div class="absolute inset-0 bg-charcoal/5 mix-blend-multiply"></div>
-<div class="absolute bottom-12 left-12 right-12 text-white">
-<p class="font-display italic text-2xl">«Чистота состава — это наша религия.»</p>
-</div>
-</div>
-</section>
-<!-- Storytelling Section -->
-<section class="py-stack-lg bg-surface">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-<div class="lg:col-span-5">
-<h2 class="text-4xl font-display mb-8 text-charcoal">Почему Марципан?</h2>
-<div class="space-y-12">
-<div>
-<h3 class="text-gold font-display text-xl italic mb-3">Снижение уровня кортизола</h3>
-<p class="text-charcoal/70 leading-relaxed font-light">Миндальная мука в основе — это природный источник магния. Она мягко стабилизирует нервную систему, помогая вам сохранять фокус даже в эпицентре дедлайна.</p>
-</div>
-<div>
-<h3 class="text-gold font-display text-xl italic mb-3">Энергия без «сахарных качелей»</h3>
-<p class="text-charcoal/70 leading-relaxed font-light">Сложные углеводы инжира и папайи обеспечивают постепенное высвобождение глюкозы. Ваш мозг получает ровный поток энергии в течение нескольких часов.</p>
-</div>
-</div>
-</div>
-<div class="lg:col-span-6 lg:offset-1 mt-12 lg:mt-0">
-<div class="aspect-[4/5] bg-champagne relative overflow-hidden p-12 border border-outline/20">
-<div class="h-full flex flex-col justify-center border-l border-gold pl-12">
-<span class="material-symbols-outlined text-5xl text-gold mb-6">psychiatry</span>
-<p class="text-2xl font-display leading-snug text-charcoal italic mb-8">
-                                "Фенилэтиламин в какао-масле стимулирует центры удовольствия, создавая ощущение легкой эйфории — то, что нужно для творческого прорыва."
-                            </p>
-<span class="text-[10px] uppercase tracking-widest font-bold opacity-40">— Научный подход к вкусу</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Detailed Composition: Asymmetric Grid -->
-<section class="py-stack-lg">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-<!-- Ingredients -->
-<div class="bg-surface p-12 editorial-shadow">
-<h3 class="text-[11px] uppercase tracking-[0.3em] font-bold text-gold mb-12">Архитектура вкуса</h3>
-<ul class="space-y-8">
-<li class="flex flex-col gap-1">
-<span class="font-display text-lg text-charcoal">Миндальная мука</span>
-<span class="text-xs text-charcoal/50 uppercase tracking-wider">Основа и антистресс</span>
-</li>
-<li class="flex flex-col gap-1 border-t border-outline/30 pt-6">
-<span class="font-display text-lg text-charcoal">Горький шоколад</span>
-<span class="text-xs text-charcoal/50 uppercase tracking-wider">0% сахара</span>
-</li>
-<li class="flex flex-col gap-1 border-t border-outline/30 pt-6">
-<span class="font-display text-lg text-charcoal">Инжир и папайя</span>
-<span class="text-xs text-charcoal/50 uppercase tracking-wider">Интеллектуальное топливо</span>
-</li>
-<li class="flex flex-col gap-1 border-t border-outline/30 pt-6">
-<span class="font-display text-lg text-charcoal">Какао масло</span>
-<span class="text-xs text-charcoal/50 uppercase tracking-wider">Текстура и радость</span>
-</li>
-</ul>
-</div>
-<!-- Nutrition -->
-<div class="lg:col-span-2 bg-charcoal text-champagne p-12 relative overflow-hidden">
-<div class="relative z-10">
-<h3 class="text-[11px] uppercase tracking-[0.3em] font-bold text-gold mb-16">Нутриентный профиль <span class="opacity-40 ml-4">/ 45г</span></h3>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-<div class="border-l border-gold/30 pl-6">
-<span class="block text-4xl font-display mb-2">7г</span>
-<span class="text-xs uppercase tracking-widest opacity-60">Белки</span>
-</div>
-<div class="border-l border-gold/30 pl-6">
-<span class="block text-4xl font-display mb-2">15г</span>
-<span class="text-xs uppercase tracking-widest opacity-60">Жиры</span>
-</div>
-<div class="border-l border-gold/30 pl-6">
-<span class="block text-4xl font-display mb-2">18г</span>
-<span class="text-xs uppercase tracking-widest opacity-60">Углеводы</span>
-</div>
-</div>
-<div class="mt-20 pt-10 border-t border-gold/20 flex justify-between items-end">
-<div>
-<span class="text-xs uppercase tracking-widest opacity-60 block mb-2">Энергетическая ценность</span>
-<span class="text-5xl font-display text-gold">229 ккал</span>
-</div>
-<span class="text-[10px] uppercase tracking-widest opacity-40">Срок годности: 90 дней</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<body>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="logo" href="index.html" aria-label="БакиБар — на главную"><span class="logo-mark">Б</span><span>БАКИБАР</span></a>
+<nav class="nav" id="nav"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="focus.html">Для мозга и фокуса</a><a href="about.html">О бренде</a><a href="where-to-buy.html">Где купить</a><a href="b2b.html">Партнёрам</a><a href="contacts.html">Контакты</a></nav>
+<a class="btn btn-gold btn-sm hdr-cta" href="focus.html#preorder">Предзаказ</a>
+<button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+<main>
+<section class="pg-hero"><div class="wrap prod-hero">
+<div class="prod-hero-img"><img src="assets/img/pack-marcipan.webp" alt="Упаковка батончика БакиБар «Марципан и инжир»" width="300" height="560"></div>
+<div><a class="crumb" href="catalog.html">← Каталог</a><span class="tag">Благородная классика</span><h1>Марципан и инжир</h1><p class="lead">Миндальная основа, инжир и папайя, горький шоколад без сахара. Десерт к кофе, когда нужна долгая работа за столом.</p>
+<div class="price">210 ₽ <span>/ 45 г</span></div>
+<div class="btns"><a class="btn btn-gold" href="contacts.html?product=Марципан и инжир#form">Заказать</a><a class="btn btn-line" href="https://t.me/barry63" target="_blank" rel="noopener">Написать в Telegram</a></div>
+<h3 class="mt">Состав</h3><ul class="comp"><li>миндальная мука</li><li>горький шоколад без сахара</li><li>инжир</li><li>папайя</li><li>какао-масло</li></ul><div class="kbju"><div><b>7 г</b><span>белки</span></div><div><b>15 г</b><span>жиры</span></div><div><b>18 г</b><span>углеводы</span></div><div><b>229 ккал</b><span>на 45 г</span></div></div><p class="small muted">Срок годности 90 дней. Вес 45 г. Не является лекарственным средством.</p></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="photo-band"><img src="assets/img/chocolate.webp" alt="Ингредиенты: Марципан и инжир" loading="lazy" width="512" height="512"><div><h2>Сделано вручную в Самаре</h2><p class="lead">Небольшие партии, цельные орехи и сухофрукты, без консервантов и красителей.</p><p>Другие вкусы: <a class="chip" href="macadamya.html">Макадамия</a><a class="chip" href="fistashka.html">Фисташка и матча</a><a class="chip" href="pasta-amosova.html">Паста Амосова</a></p><p><a class="btn btn-line btn-sm" href="focus.html">Новинка: линейка «для мозга и фокуса» →</a></p></div></div></div></section>
 </main>
-<!-- Footer -->
-<footer class="bg-charcoal text-champagne py-24 border-t border-gold/10">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-<div class="lg:col-span-4">
-<a class="text-4xl font-display font-bold block mb-6" href="index.html">БакиБар</a>
-<p class="text-champagne/40 text-sm max-w-xs leading-relaxed">Создаем продукты, которые уважают ваше тело и ваш интеллект. Сделано с любовью к качеству и вниманием к деталям.</p>
+<footer class="ftr"><div class="wrap ftr-grid">
+<div><a class="logo" href="index.html"><span class="logo-mark">Б</span><span>БАКИБАР</span></a>
+<p class="muted">Натуральные батончики ручной работы из Самары. Малые партии, честный состав.</p></div>
+<div><h4>Покупателям</h4><a href="catalog.html">Каталог</a><a href="focus.html">Для мозга и фокуса</a><a href="where-to-buy.html">Где купить</a><a href="delivery.html">Доставка и оплата</a></div>
+<div><h4>Документы</h4><a href="offer.html">Публичная оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="b2b.html">Партнёрам</a></div>
+<div><h4>Связаться</h4><a href="tel:+79264500383">+7 926 450 03 83</a><a href="mailto:bakibar@bk.ru">bakibar@bk.ru</a><a href="https://t.me/barry63" target="_blank" rel="noopener">Telegram @barry63</a></div>
 </div>
-<div class="lg:col-span-4 lg:col-start-6">
-<h4 class="text-xs uppercase tracking-[0.3em] text-gold mb-8">Свяжитесь с нами</h4>
-<div class="space-y-4">
-<a class="block font-display text-2xl hover:text-gold transition-colors" href="tel:+79264500383">+7 926 450 03 83</a>
-<a class="block font-light opacity-70 hover:opacity-100 transition-opacity" href="mailto:bakibar@bk.ru">bakibar@bk.ru</a>
-</div>
-</div>
-<div class="lg:col-span-2 lg:col-start-11">
-<h4 class="text-xs uppercase tracking-[0.3em] text-gold mb-8">Сообщество</h4>
-<a class="block font-light opacity-70 hover:opacity-100 transition-opacity" href="https://instagram.com/bakibar_" target="_blank">Instagram @bakibar_</a>
-</div>
-</div>
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between text-[10px] uppercase tracking-widest opacity-30">
-<p>© 2026 BAKIBAR. ALL RIGHTS RESERVED.</p>
-<p>MODERN NUTRITION ARTISTRY</p>
-</div>
+<div class="wrap ftr-bottom"><span>© 2026 БакиБар · ИП Сулейманов Айрат Юнусович · Самара</span><span>Не является лекарственным средством. Информация на сайте не является публичной офертой, кроме страницы «Публичная оферта».</span></div>
 </footer>
-
-<!-- ═══ MOBILE MENU (injected) ═══ -->
-<div id="mobile-menu-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,10,10,0.97);flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(8px);">
-  <button id="mobile-menu-close" onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#fff;cursor:pointer;font-size:2rem;line-height:1;padding:.5rem;">✕</button>
-  <nav style="display:flex;flex-direction:column;align-items:center;gap:1.75rem;text-align:center;">
-    <a href="index.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Главная</a>
-    <a href="catalog.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Каталог</a>
-    <a href="about.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">О бренде</a>
-    <a href="b2b.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">B2B / Инвесторам</a>
-    <a href="sex.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Секс</a>
-    <a href="where-to-buy.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Где купить</a>
-    <a href="contacts.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Контакты</a>
-  </nav>
-</div>
-<script>
-  function openMobileMenu() {
-    var m = document.getElementById('mobile-menu-overlay');
-    m.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMobileMenu() {
-    var m = document.getElementById('mobile-menu-overlay');
-    m.style.display = 'none';
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeMobileMenu();
-  });
-  // Wire up ALL possible hamburger triggers
-  document.addEventListener('DOMContentLoaded', function() {
-    var triggers = document.querySelectorAll('[data-mobile-menu-btn], #mobile-menu-btn, .mobile-menu-btn');
-    triggers.forEach(function(t) { t.addEventListener('click', openMobileMenu); });
-  });
-</script>
+<script>window.BAKIBAR_ENDPOINT='https://airat-studio.vercel.app/api/lead';</script>
+<script src="assets/js/site.js?v=3" defer></script>
 </body></html>

@@ -1,518 +1,99 @@
-﻿<!DOCTYPE html>
-
-<html class="scroll-smooth" lang="ru"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>БакиБар — Энергия природы в каждом кусочке</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-container-highest": "#252525",
-                        "graphite-text": "#FFFFFF",
-                        "on-secondary-fixed": "#141f00",
-                        "secondary-fixed": "#d4eca2",
-                        "surface-container": "#1e1e1e",
-                        "on-background": "#FFFFFF",
-                        "secondary-fixed-dim": "#b8cf88",
-                        "on-secondary": "#ffffff",
-                        "on-surface": "#FFFFFF",
-                        "on-primary": "#ffffff",
-                        "on-primary-fixed-variant": "#ffdad6",
-                        "tertiary-fixed-dim": "#cfc6b3",
-                        "primary-fixed": "#ffdad6",
-                        "on-tertiary-fixed": "#1f1b10",
-                        "on-tertiary-container": "#a19988",
-                        "on-primary-container": "#ea7870",
-                        "surface-bright": "#2c2c2c",
-                        "secondary": "#89A44E",
-                        "background": "#121212",
-                        "on-primary-fixed": "#410003",
-                        "surface-container-high": "#2a2a2a",
-                        "surface-container-low": "#1a1a1a",
-                        "surface-dim": "#111111",
-                        "kraft-shadow": "#1a1a1a",
-                        "error-container": "#410002",
-                        "tertiary-fixed": "#ebe1cf",
-                        "inverse-on-surface": "#121212",
-                        "surface-tint": "#ffb3ad",
-                        "on-surface-variant": "#dcc0bd",
-                        "primary": "#ffb3ad",
-                        "on-error-container": "#ffdad6",
-                        "outline-variant": "#564240",
-                        "on-error": "#690005",
-                        "secondary-container": "#3b4d14",
-                        "tertiary": "#ebe1cf",
-                        "on-secondary-container": "#d4eca2",
-                        "inverse-surface": "#f1dedc",
-                        "inverse-primary": "#9f3f3a",
-                        "primary-container": "#7d2c29",
-                        "matcha-bright": "#89A44E",
-                        "surface": "#121212",
-                        "tertiary-container": "#4c4638",
-                        "on-secondary-fixed-variant": "#3b4d14",
-                        "outline": "#a08c8a",
-                        "on-tertiary": "#363124",
-                        "surface-variant": "#564240",
-                        "primary-fixed-dim": "#ffb3ad",
-                        "on-tertiary-fixed-variant": "#4c4638",
-                        "error": "#ffb4ab",
-                        "surface-container-lowest": "#0a0a0a"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "gutter": "24px",
-                        "stack-md": "48px",
-                        "margin-mobile": "20px",
-                        "container-max": "1280px",
-                        "stack-lg": "80px",
-                        "margin-desktop": "64px"
-                    },
-                    "fontFamily": {
-                        "display-lg": ["Newsreader"],
-                        "body-md": ["Hanken Grotesk"],
-                        "body-lg": ["Hanken Grotesk"],
-                        "label-sm": ["Hanken Grotesk"],
-                        "headline-md": ["Newsreader"],
-                        "headline-lg-mobile": ["Newsreader"],
-                        "headline-lg": ["Newsreader"]
-                    },
-                    "fontSize": {
-                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
-                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
-                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
-                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "600" }]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .texture-overlay {
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-            pointer-events: none;
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-        }
-        .bg-pattern-samara {
-            background-image: radial-gradient(#333 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-        .hero-gradient {
-            background: linear-gradient(to right, rgba(18, 18, 18, 0.95) 0%, rgba(18, 18, 18, 0.7) 50%, rgba(18, 18, 18, 0.4) 100%);
-        }
-        
-        /* Motion Improvements */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .nav-link {
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: #ffdad6;
-            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        @keyframes heroZoom {
-            from { transform: scale(1); }
-            to { transform: scale(1.1); }
-        }
-        .hero-zoom {
-            animation: heroZoom 20s ease-out forwards;
-        }
-
-        .btn-active:active {
-            transform: scale(0.96);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .reveal, .hero-zoom, .btn-active, .nav-link::after {
-                animation: none !important;
-                transition: none !important;
-                transform: none !important;
-                opacity: 1 !important;
-            }
-        }
-    </style>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>БакиБар — натуральные батончики из Самары и линейка «для мозга и фокуса»</title>
+<meta name="description" content="Натуральные батончики ручной работы из Самары: макадамия, фисташка и матча, паста Амосова, марципан. Новинка — батончики и энергетики «для мозга и фокуса» на предзаказ.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bakibar.ru/">
+<meta property="og:title" content="БакиБар — натуральные батончики из Самары и линейка «для мозга и фокуса»">
+<meta property="og:description" content="Натуральные батончики ручной работы из Самары: макадамия, фисташка и матча, паста Амосова, марципан. Новинка — батончики и энергетики «для мозга и фокуса» на предзаказ.">
+<meta property="og:image" content="https://bakibar.ru/images/packaging/bakibar-base.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 </head>
-<body class="bg-[#121212] text-white font-body-md antialiased relative min-h-screen flex flex-col">
-<div class="texture-overlay"></div>
-<!-- Navigation -->
-<nav class="bg-transparent absolute top-0 left-0 right-0 z-50 transition-all duration-300">
-<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-8 max-w-container-max mx-auto">
-<a class="font-display-lg text-headline-lg-mobile md:text-headline-lg font-bold text-white flex items-center gap-3 transition-transform hover:scale-105 active:scale-95" href="index.html">
-<span class="">БакиБар</span>
-</a>
-<div class="hidden md:flex items-center gap-8">
-<a class="text-white font-bold border-b-2 border-primary-fixed/50 pb-1 font-label-sm text-label-sm tracking-widest uppercase" href="index.html">Главная</a>
-<a class="nav-link text-gray-300 hover:text-white transition-colors font-label-sm text-label-sm tracking-widest uppercase" href="catalog.html">Каталог</a>
-<a class="nav-link text-gray-300 hover:text-white transition-colors font-label-sm text-label-sm tracking-widest uppercase" href="about.html">О бренде</a>
-<a class="nav-link text-gray-300 hover:text-white transition-colors font-label-sm text-label-sm tracking-widest uppercase" href="b2b.html">B2B/Инвесторам</a>
-<a class="nav-link text-gray-300 hover:text-white transition-colors font-label-sm text-label-sm tracking-widest uppercase" href="sex.html">Секс</a>
-<a class="nav-link text-gray-300 hover:text-white transition-colors font-label-sm text-label-sm tracking-widest uppercase" href="where-to-buy.html">Где купить</a>
-<a class="nav-link text-gray-300 hover:text-white transition-colors font-label-sm text-label-sm tracking-widest uppercase" href="contacts.html">Контакты</a>
-</div>
-<button aria-label="Меню" class="md:hidden text-white p-2" onclick="openMobileMenu()">
-<span class="material-symbols-outlined text-[32px]">menu</span>
-</button>
-</div>
-</nav>
-<main class="flex-grow">
-<!-- Hero Section -->
-<section class="relative min-h-screen flex items-center overflow-hidden">
-<!-- Background Image -->
-<div class="absolute inset-0 z-0 overflow-hidden">
-<img alt="Atmospheric dark background with ingredients" class="w-full h-full object-cover hero-zoom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Nd75YyM0EH7L0sk4ITuB5I17aj2M4MC7vdtrayxp1JPVoDK9Z0fXv2nEa3EsT4VeAOMz2ILqhedM__m5HG0qQcVdZadloBWZrrc6gEzzZk2iU_kV0ljOYTE1e-qPrlOIVc8D5f14eY-Q2vHih7_9mhOmUXXuoelu8AJgfKQ7Fip9t44G1P8qcQ-8R1qtxZth2zZnLwimpd3XURLMrMr3EbgEHr3RncXeEsWgeUHEWqooscJB05KI2t5kZ-zQnJPB9BqIok6rJOXh"/>
-<div class="absolute inset-0 hero-gradient"></div>
-</div>
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 w-full pt-20">
-<div class="max-w-3xl flex flex-col items-start gap-10 reveal active">
-<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/20 font-label-sm text-[11px] uppercase tracking-[0.2em] backdrop-blur-md">
-<span aria-hidden="true" class="material-symbols-outlined text-[16px]">eco</span>
-                    100% Натурально
-                </div>
-<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-white leading-[1.1] drop-shadow-2xl">
-                    БакиБар — Энергия природы в каждом кусочке
-                </h1>
-<p class="font-body-lg text-body-lg text-gray-300 max-w-xl leading-relaxed">
-                    Натуральные фитнес-батончики ручной работы из самого сердца Самары. Идеальный баланс вкуса, витаминов и пользы для вашего активного дня.
-                </p>
-<div class="flex flex-wrap items-center gap-6 mt-4">
-<a class="px-10 py-5 bg-primary-fixed text-on-primary-fixed rounded-full hover:bg-white transition-all duration-300 font-label-sm text-label-sm font-bold flex items-center gap-3 shadow-xl hover:shadow-primary-fixed/40 btn-active" href="catalog.html">
-                        Смотреть каталог
-                        <span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</a>
-</div>
-</div>
-</div>
-</section>
-<!-- Product Cards -->
-<section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-[#121212]" id="catalog">
-<div class="text-center max-w-3xl mx-auto mb-20 reveal">
-<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-6">Больше, чем просто перекус</h2>
-<p class="font-body-lg text-body-lg text-gray-400">
-                Каждый батончик БакиБар — это тщательно сбалансированный витаминно-минеральный комплекс, созданный на основе уникальных рецептур.
-            </p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-<!-- Product 1 -->
-<a href="macadamya.html" class="bg-[#1c1c1c] rounded-2xl p-8 flex flex-col items-center text-center group hover:bg-[#252525] transition-all duration-300 border border-white/5 relative hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,179,173,0.1)] reveal" style="text-decoration:none;color:inherit;">
-<div class="w-full aspect-[3/4] mb-8 relative">
-<img alt="Макадамия" class="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApP2j53HIvxH8OxOD-k_PrhlFlSs7s9Fdb9y15fmXAXsZZR9kdOqdW0oZzktZ3ul-h3OYn66KVmPjIEc7nAYxg9PAHCwHJMJ9BoIDhogIzcP8NIlj8aXOxqHyyCdWBLNVbolb25jIHFIO6hyfiSTeeXQkfvLUkwhPUn5yRbO-VMNX0pRqwkCH01b1UnpGurqgqqdFJgXHR9-PL7Eh9AskRDeo4wJRuiZ1mWv04-pswnsS9B0-SIgxwVCuLl0SRGVStZ_MnJVS7wYvr"/>
-</div>
-<h3 class="font-headline-md text-[24px] text-white mb-3">Макадамия</h3>
-<p class="font-body-md text-sm text-gray-400 mb-6 flex-grow">Богатый вкус королевского ореха для настоящих гурманов.</p>
-<div class="inline-flex items-center gap-2 text-secondary-fixed font-label-sm text-[10px] uppercase tracking-widest border border-secondary-fixed/20 px-3 py-1 rounded-full">
-<span class="material-symbols-outlined text-[14px]">local_fire_department</span> Высокий белок
-                </div>
-</a>
-<!-- Product 2 -->
-<a href="pasta-amosova.html" class="bg-[#1c1c1c] rounded-2xl p-8 flex flex-col items-center text-center group hover:bg-[#252525] transition-all duration-300 border border-white/5 relative hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,179,173,0.1)] reveal" style="transition-delay:100ms;text-decoration:none;color:inherit;">
-<div class="w-full aspect-[3/4] mb-8 relative">
-<img alt="Паста Амосова" class="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT-0KAym0Ag0lerlskAh4uX69t3Yv9BejCsF00o6YWzeNfZ985uUdNFcnua2IHaZd9FggobVkrh0rd3EPWK4J0tHAP5tZ1JqsqeyGyGcS60aUixUoVyF0N-267SX5tfp4prXGJ8NJ_2SACzItqxLyTQNVHuS_ZMsTuAFsb-G7wdf4HSq-HXgle2pJNpobeb_imSTF_803W-NG8ht_h35jdCm9cqoEEmQ8lH4CvW-wCFeQqYlTw7oFqKz1VjVmu7CoS6pYit2gw_IOy"/>
-</div>
-<h3 class="font-headline-md text-[24px] text-white mb-3">Паста Амосова</h3>
-<p class="font-body-md text-sm text-gray-400 mb-6 flex-grow">Классический рецепт здоровья и долголетия в удобном формате.</p>
-<div class="inline-flex items-center gap-2 text-secondary-fixed font-label-sm text-[10px] uppercase tracking-widest border border-secondary-fixed/20 px-3 py-1 rounded-full">
-<span class="material-symbols-outlined text-[14px]">health_and_safety</span> Иммунитет
-                </div>
-</a>
-<!-- Product 3 -->
-<a href="fistashka.html" class="bg-[#1c1c1c] rounded-2xl p-8 flex flex-col items-center text-center group hover:bg-[#252525] transition-all duration-300 border border-white/5 relative hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,179,173,0.1)] reveal" style="transition-delay:200ms;text-decoration:none;color:inherit;">
-<div class="w-full aspect-[3/4] mb-8 relative">
-<img alt="Фисташка, Матча" class="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeql_gn-m5WRZ_HqAOOW8Qua2e7P2_X2rxKgldcRGNUbObx39Bkm7HHR3T25SQYlDN6OvBhlzQ2B-o6sHgO3EexIZZ9L6qtSxk2MqHyopeBfeFPnQ7pn2LCyjSeHA4NAJ_BLy3PmxfrdkOCLOoa1-UN403pVJVNidDd9XXgc-e_LzwGm5I6hcqciEt1A68TfBR_iMKSMqKLtRXlZ19TQU35jFW6UkkREEZpX9vd98-zmDeNytI_O_2aHOz6cTLWiDh6ImI5k6583E9"/>
-</div>
-<h3 class="font-headline-md text-[24px] text-white mb-3">Фисташка, Матча</h3>
-<p class="font-body-md text-sm text-gray-400 mb-6 flex-grow">Изысканное сочетание для антиоксидантной защиты и тонуса.</p>
-<div class="inline-flex items-center gap-2 text-secondary-fixed font-label-sm text-[10px] uppercase tracking-widest border border-secondary-fixed/20 px-3 py-1 rounded-full">
-<span class="material-symbols-outlined text-[14px]">psychology</span> Фокус
-                </div>
-</a>
-<!-- Product 4 -->
-<a href="marcipan.html" class="bg-[#1c1c1c] rounded-2xl p-8 flex flex-col items-center text-center group hover:bg-[#252525] transition-all duration-300 border border-white/5 relative hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,179,173,0.1)] reveal" style="transition-delay:300ms;text-decoration:none;color:inherit;">
-<div class="w-full aspect-[3/4] mb-8 relative">
-<img alt="Марципан, цукаты, инжир" class="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG_hMFbU12XqMgBmqpwNdldAd4Ok_Yn6ax8hXYeH9vEU5iMPHqPrB95pjB8T-R7LaozDY7JZnyhhKahKZIqb5aRybWQwuGifHVjnj_hZI2VDywOFCOBp_pDZcMSjHJPoCD7kDiH7IDO641PHyyKJUGBqUWCkJZJlSBD6xDecHo-DWHG49lp60S8eu5ZphMh-cvY7pDqo3GXBJy2o2jEWO4Os1ZEnlYPIb9hmPF-IQ92M4344O7KYV8Pi8gw_Ba1oA5CB5LnaOTUC0x"/>
-</div>
-<h3 class="font-headline-md text-[24px] text-white mb-3">Марципан и Инжир</h3>
-<p class="font-body-md text-sm text-gray-400 mb-6 flex-grow">Благородная сладость без добавления сахара.</p>
-<div class="inline-flex items-center gap-2 text-secondary-fixed font-label-sm text-[10px] uppercase tracking-widest border border-secondary-fixed/20 px-3 py-1 rounded-full">
-<span class="material-symbols-outlined text-[14px]">mood</span> Настроение
-                </div>
-</a>
-</div>
-</section>
-<!-- Advantages Section -->
-<section class="py-stack-lg bg-[#1a1a1a] relative overflow-hidden">
-<div class="absolute inset-0 bg-pattern-samara opacity-10"></div>
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-<div class="reveal">
-<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-16">Преимущества, которые чувствуешь</h2>
-<div class="space-y-12">
-<div class="flex gap-8 group">
-<div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 text-secondary-fixed flex items-center justify-center group-hover:bg-secondary-fixed/10 group-hover:border-secondary-fixed/30 transition-colors">
-<span class="material-symbols-outlined text-[32px]">nutrition</span>
-</div>
-<div>
-<h3 class="font-headline-md text-[24px] text-white mb-3">Натуральный состав</h3>
-<p class="font-body-md text-gray-400 leading-relaxed">Никакого добавленного сахара, консервантов или искусственных красителей. Только отборные орехи и суперфуды.</p>
-</div>
-</div>
-<div class="flex gap-8 group">
-<div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 text-secondary-fixed flex items-center justify-center group-hover:bg-secondary-fixed/10 group-hover:border-secondary-fixed/30 transition-colors">
-<span class="material-symbols-outlined text-[32px]">bolt</span>
-</div>
-<div>
-<h3 class="font-headline-md text-[24px] text-white mb-3">Заряд энергии</h3>
-<p class="font-body-md text-gray-400 leading-relaxed">Идеальное топливо для интенсивных тренировок и продуктивной работы без резких скачков сахара.</p>
-</div>
-</div>
-<div class="flex gap-8 group">
-<div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 text-secondary-fixed flex items-center justify-center group-hover:bg-secondary-fixed/10 group-hover:border-secondary-fixed/30 transition-colors">
-<span class="material-symbols-outlined text-[32px]">monitor_heart</span>
-</div>
-<div>
-<h3 class="font-headline-md text-[24px] text-white mb-3">Польза для здоровья</h3>
-<p class="font-body-md text-gray-400 leading-relaxed">Рецепты разработаны нутрициологами для поддержки иммунитета и поддержания жизненного тонуса.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="relative reveal" style="transition-delay: 200ms">
-<div class="absolute -inset-10 bg-secondary-fixed/5 rounded-full blur-[100px] pointer-events-none"></div>
-<img alt="Ингредиенты БакиБар" class="w-full h-auto rounded-[32px] shadow-2xl relative z-10 grayscale-[0.2] contrast-[1.1] transition-transform duration-700 hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-KWg6AQPD14khshFbMOQTYjFxeGBoF9dVL0EjKCJBZtCCj6FGBk1-FcCN_M9bVtvGvhGVCA4Aqy9qcB3eJsaNAAM9Q3k3tI3id2aWDXtSQgzfL0AFgdohBhX18LYQICZG7IPHw7U_0SevAGvRhQxyW4ohzekyuESNwOiVw9mlNwyvguaMUnxfGp7pGYG4d4mKvBG0nK7gZneYDUjVQ6jizArQqPup2ClrHCe4VkvnzhYyvv9IIMM8ztmd6mKKGCYT2JLtB0sadgyk"/>
-</div>
-</div>
-</div>
-</section>
-<!-- Video Reviews Section -->
-<section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-[#121212]">
-<div class="max-w-container-max mx-auto">
-<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white text-center mb-20 reveal">Видео-отзывы</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-<!-- Review 1 -->
-<div class="bg-[#1c1c1c] rounded-[32px] border border-white/10 overflow-hidden flex flex-col group cursor-pointer hover:bg-[#252525] hover:border-primary-fixed/30 transition-all duration-300 reveal">
-<div class="relative aspect-video bg-black/40">
-<img alt="Видео отзыв 1" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHRGrkILc_3iMlzwAuwYv_lnrKvv1ezadqic0i90gGnqCfF9GXsTxxNFRIROC9oYpoJwCBEtqbRssgrSlbgRI-gzJbrU-qebzuf5Rsk2Ny72wpLrcKuKSU4XUtCoAogYb6vs3IhB-AzQLGTO22M-hO-hDl9ehgO_nNa5Mtr4h3v2DVG1RzbXRTMC19tHrSs0u8Mk3aV43ZDi944E6wQtgRKNiIduab-u7UZE6AJltmotFDdL5caJHP-HCZa75AGomqXcv_dJOd6pEP"/>
-<div class="absolute inset-0 flex items-center justify-center">
-<div class="w-16 h-16 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center group-hover:bg-primary-fixed group-hover:border-transparent transition-all group-hover:scale-110 duration-500">
-<span class="material-symbols-outlined text-white text-4xl group-hover:text-[#121212]">play_arrow</span>
-</div>
-</div>
-</div>
-<div class="p-8">
-<p class="font-body-md text-gray-300 italic mb-8 leading-relaxed">"Идеальный перекус после тренировки. Натуральный состав и потрясающий вкус, особенно макадамия!"</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full border border-white/10 overflow-hidden">
-<img alt="Алексей М." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXqtwviE4BxNxZQWNILs1mRKJDl2ZYC4WzlflcxkNICUUUVprxl3bzWdXd6spbeL7Xj-_nBlirX-ymj0baP4yk9tBypojoskQbl0tMLxanTnJR3bIAjv2bMTWD9Z79ryPR1i7aD-P6cK21dVMBm60kBBacRrh0DCvBgP0g7uHfn9idVB7_sjDEb2Tk1p6zVxzX4KiYgCs4JWytGT50ccVXzQ4Xe8_bpvRrX7E8Hivq1jgJlmCidaAPxv_ZAOdJlnQ7UecryAh76yQ2"/>
-</div>
-<div>
-<h4 class="font-body-md font-bold text-white">Алексей М.</h4>
-<p class="font-label-sm text-[10px] uppercase tracking-widest text-gray-500">Кроссфит-атлет</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Review 2 -->
-<div class="bg-[#1c1c1c] rounded-[32px] border border-white/10 overflow-hidden flex flex-col group cursor-pointer hover:bg-[#252525] hover:border-primary-fixed/30 transition-all duration-300 reveal" style="transition-delay: 100ms">
-<div class="relative aspect-video bg-black/40">
-<img alt="Видео отзыв 2" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcGwoh9AKhbjFlFPv-W7mNngfUIU81OL6lf8_oSG1dQ_-WtsH3ueRamD5O7bJ5gWkAUIK3vzn-nxjeW22ty7yTr3uXaPi9a_xrtuQ2YD-1MW-wcviR7IdHCVI5wMN6oG3g8KCNabyJ7WRJES8TWTTr8t_rasygLqB7ikv400fJzwXVvadeSbT8hkAHKJEUmuQrJvFg71eT25M8xD-YDqY9LI5PqDqa_YCBGrPoxKFnuAJGPTZ4_UaHd7Vv8RMbP3OiP3OchGekRCzv"/>
-<div class="absolute inset-0 flex items-center justify-center">
-<div class="w-16 h-16 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center group-hover:bg-primary-fixed group-hover:border-transparent transition-all group-hover:scale-110 duration-500">
-<span class="material-symbols-outlined text-white text-4xl group-hover:text-[#121212]">play_arrow</span>
-</div>
-</div>
-</div>
-<div class="p-8">
-<p class="font-body-md text-gray-300 italic mb-8 leading-relaxed">"Даю эти батончики детям в школу вместо шоколадок. Вкусно, полезно и я спокойна за их здоровье."</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full border border-white/10 overflow-hidden">
-<img alt="Мария С." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKhHeZRkpO5mOak3u-NlSrpm6Jl5VTpDURE3bHh53IL-olqSzrWxL2OC2ZjcJc7WiGViwdWjUjRTBUWmQB3rvd5Mf8toigHgnCwT8ZJUqB7HB3BAwylkwxh8m3PuDj_7O70Uy1TSOvGgCJQyfmGQtGGs8mjj38xfdQs5DLtVS2xusoK5bDk2Q5yTiS0rHmATvxL1ynVvaHYsUCg75vNgv1A_Lbw_230ZxKC9z1Xwy1f_rVvj3dpHRDWGpRveOhAyHhNIROg3comzXC"/>
-</div>
-<div>
-<h4 class="font-body-md font-bold text-white">Мария С.</h4>
-<p class="font-label-sm text-[10px] uppercase tracking-widest text-gray-500">Мама двоих детей</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Review 3 -->
-<div class="bg-[#1c1c1c] rounded-[32px] border border-white/10 overflow-hidden flex flex-col group cursor-pointer hover:bg-[#252525] hover:border-primary-fixed/30 transition-all duration-300 reveal" style="transition-delay: 200ms">
-<div class="relative aspect-video bg-black/40">
-<img alt="Видео отзыв 3" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUihnRECN4FFFyl8Q2s8LkToBezZEXfGXw8dU3zWxK_gjlqWQAnwMeKorPgUlUntFfAwtqJBbjUvRsgyhz57DrfnLSm7YAWwvZMlGRxSmQUkPqhpX6bKjmS83e-mbDk8oTe77Xa2T5BvqjKKnMOk0PRh7c1CYaZMjhmuKgOmXdAuDyZslee-ZnUkhGE0cDioRWMi4bw5mQMzvi7pJomwuKw-F4m6GSN16K0lpNru4XrMHjK49hwgNf2JiksSuZFud810HZXMRm9v6X"/>
-<div class="absolute inset-0 flex items-center justify-center">
-<div class="w-16 h-16 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center group-hover:bg-primary-fixed group-hover:border-transparent transition-all group-hover:scale-110 duration-500">
-<span class="material-symbols-outlined text-white text-4xl group-hover:text-[#121212]">play_arrow</span>
-</div>
-</div>
-</div>
-<div class="p-8">
-<p class="font-body-md text-gray-300 italic mb-8 leading-relaxed">"Отличный заряд энергии в офисе, когда нет времени на полноценный обед. Паста Амосова - мой фаворит!"</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full border border-white/10 overflow-hidden">
-<img alt="Дмитрий К." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2v_awvnHPOMsFMmUBBFrMjWcTm4V1ak4EmNnaEdcEfR5HSyj1-fthue5SZep_yBQqGIhMEiFX6od6XG_Bu5oNf9GofzIc-_e9C-rV8ag2JR2KiT83mVq1METNZZa59f2RVf_qgYTr6v86jvuQ1aBMP9P2jx4AICaLjboVPTk_Q3igjpy8vEb7lB4quLOXPhsWvRyvDuQLRWSwtI3fxfkBEXm2tw_TDkMcjKrO6EngeRzI1VhIoKeZZBqEc2l6t2MKSv7dt9pP52q_"/>
-</div>
-<div>
-<h4 class="font-body-md font-bold text-white">Дмитрий К.</h4>
-<p class="font-label-sm text-[10px] uppercase tracking-widest text-gray-500">IT-специалист</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- CTA Section -->
-<section class="py-stack-lg px-margin-mobile md:px-margin-desktop text-center bg-[#1a1a1a] relative overflow-hidden">
-<div class="relative z-10 reveal">
-<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-8 max-w-4xl mx-auto">
-                Попробуйте энергию Самары на вкус
-            </h2>
-<p class="font-body-lg text-body-lg text-gray-400 max-w-2xl mx-auto mb-12">
-                Закажите свой первый набор фитнес-батончиков БакиБар прямо сейчас и почувствуйте разницу.
-            </p>
-<a class="inline-flex px-12 py-6 bg-primary-fixed text-[#121212] rounded-full hover:scale-105 transition-all duration-300 font-label-sm text-[14px] font-bold items-center gap-3 shadow-2xl shadow-primary-fixed/20 btn-active" href="catalog.html">
-<span aria-hidden="true" class="material-symbols-outlined text-[24px]">shopping_bag</span>
-                Выбрать вкус
-            </a>
-</div>
-</section>
+<body>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="logo" href="index.html" aria-label="БакиБар — на главную"><span class="logo-mark">Б</span><span>БАКИБАР</span></a>
+<nav class="nav" id="nav"><a href="index.html" aria-current="page">Главная</a><a href="catalog.html">Каталог</a><a href="focus.html">Для мозга и фокуса</a><a href="about.html">О бренде</a><a href="where-to-buy.html">Где купить</a><a href="b2b.html">Партнёрам</a><a href="contacts.html">Контакты</a></nav>
+<a class="btn btn-gold btn-sm hdr-cta" href="focus.html#preorder">Предзаказ</a>
+<button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-txt"><span class="eyebrow">Крафт · Самара · без добавленного сахара</span>
+<h1>Батончики, после которых <em>хочется работать</em>, а не спать</h1>
+<p class="lead">БакиБар — натуральные батончики ручной работы из орехов, сухофруктов и какао. Сытно, без сахарных качелей. А теперь — новая линейка «для мозга и фокуса»: батончики и энергетики на предзаказ.</p>
+<div class="btns"><a class="btn btn-gold" href="focus.html#preorder">Предзаказать новинки</a><a class="btn btn-line" href="catalog.html">Смотреть вкусы</a></div>
+<ul class="facts"><li><b>4</b><span>классических вкуса</span></li><li><b>45 г</b><span>удобный формат</span></li><li><b>210 ₽</b><span>за батончик</span></li></ul></div>
+<div class="hero-img"><img src="images/packaging/bakibar-base.webp" alt="Батончик и банка БакиБар в фирменном стиле" width="900" height="900"></div>
+</div></section>
+
+<section class="sec band"><div class="wrap band-grid">
+<div><b>Натуральный состав</b><span>Орехи, сухофрукты, какао, матча. Без консервантов и красителей.</span></div>
+<div><b>Ручная работа</b><span>Небольшие партии в Самаре — батончики всегда свежие.</span></div>
+<div><b>Честно</b><span>Не обещаем чудес и не выдумываем отзывов. Только состав и вкус.</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<span class="eyebrow">Классическая линейка</span><h2>Четыре вкуса, с которых всё началось</h2>
+<div class="prod-grid"><a class="prod" href="macadamya.html"><div class="prod-img"><img src="assets/img/pack-macadamya.webp" alt="Батончик БакиБар «Макадамия»" loading="lazy" width="300" height="560"></div>
+<div class="prod-body"><span class="tag">Ореховое золото</span><h3>Макадамия</h3><p>Насыщенный сливочный вкус королевского ореха. Плотный сытный перекус к чаю, в дорогу или после тренировки.</p><div class="prod-foot"><b>210 ₽</b><span class="link">Подробнее →</span></div></div></a><a class="prod" href="fistashka.html"><div class="prod-img"><img src="assets/img/pack-fistashka.webp" alt="Батончик БакиБар «Фисташка и матча»" loading="lazy" width="300" height="560"></div>
+<div class="prod-body"><span class="tag">Энергия дзен</span><h3>Фисташка и матча</h3><p>Фисташка и миндаль в белом шоколаде без сахара с японской матчей. Матча — чай, в котором природно содержатся кофеин и L-теанин.</p><div class="prod-foot"><b>210 ₽</b><span class="link">Подробнее →</span></div></div></a><a class="prod" href="pasta-amosova.html"><div class="prod-img"><img src="assets/img/pack-pasta.webp" alt="Батончик БакиБар «Паста Амосова»" loading="lazy" width="300" height="560"></div>
+<div class="prod-body"><span class="tag">Классика долголетия</span><h3>Паста Амосова</h3><p>Рецепт по мотивам знаменитой «пасты Амосова»: грецкий орех, курага, изюм, мёд и лимон в удобном формате батончика.</p><div class="prod-foot"><b>210 ₽</b><span class="link">Подробнее →</span></div></div></a><a class="prod" href="marcipan.html"><div class="prod-img"><img src="assets/img/pack-marcipan.webp" alt="Батончик БакиБар «Марципан и инжир»" loading="lazy" width="300" height="560"></div>
+<div class="prod-body"><span class="tag">Благородная классика</span><h3>Марципан и инжир</h3><p>Миндальная основа, инжир и папайя, горький шоколад без сахара. Десерт к кофе, когда нужна долгая работа за столом.</p><div class="prod-foot"><b>210 ₽</b><span class="link">Подробнее →</span></div></div></a></div></div></section>
+
+<section class="sec sec-dark" id="focus"><div class="wrap">
+<span class="eyebrow">Новинка · предзаказ</span><h2>Линейка «для мозга и фокуса»</h2>
+<p class="lead">Для учёбы, дедлайнов и тренировок. Ясная голова и энергия без перегруза — из разрешённых пищевых ингредиентов, без лекарственных веществ и обещаний «чудо-эффекта».</p>
+<h3 class="sub">Батончики</h3><div class="nf-grid"><article class="nf card"><span class="status">Предзаказ</span><h3>ФОКУС · Матча и какао</h3><p class="muted">Матча даёт мягкую бодрость: в ней природно есть кофеин и L-теанин.</p><p class="small"><b>Планируемый состав:</b> матча, какао тёртое, кешью, финики, какао-масло.</p><button class="btn btn-line btn-sm js-pick" data-product="Батончик: ФОКУС · Матча и какао">Предзаказать</button></article><article class="nf card"><span class="status">Предзаказ</span><h3>ЯСНОСТЬ · Грецкий орех и черника</h3><p class="muted">Без кофеина — для вечерней учёбы и спокойной работы.</p><p class="small"><b>Планируемый состав:</b> грецкий орех, сушёная черника, овсяные хлопья, мёд, семена льна.</p><button class="btn btn-line btn-sm js-pick" data-product="Батончик: ЯСНОСТЬ · Грецкий орех и черника">Предзаказать</button></article><article class="nf card"><span class="status">Предзаказ</span><h3>ДЕДЛАЙН · Кофе и горький шоколад</h3><p class="muted">Натуральный кофе в составе — вместо третьей чашки за день.</p><p class="small"><b>Планируемый состав:</b> горький шоколад без сахара, молотый кофе, фундук, финики.</p><button class="btn btn-line btn-sm js-pick" data-product="Батончик: ДЕДЛАЙН · Кофе и горький шоколад">Предзаказать</button></article></div>
+<h3 class="sub">Энергетики</h3><div class="nf-grid"><article class="nf card can"><div class="can-top"><span class="status">Предзаказ · запуск партии</span><span class="age">18+</span></div><h3>БакиБар ФОКУС</h3><p class="muted">330 мл · вкус: лимон и имбирь. Связка кофеин + L-теанин — классика напитков «для фокуса».</p><p class="small"><b>Планируемый состав:</b> вода, кофеин, L-теанин, витамины B3, B6, B12, натуральный экстракт имбиря, сок лимона, подсластитель растительного происхождения.</p><button class="btn btn-line btn-sm js-pick" data-product="Энергетик: БакиБар ФОКУС">Предзаказать</button></article><article class="nf card can"><div class="can-top"><span class="status">Предзаказ · запуск партии</span><span class="age">18+</span></div><h3>БакиБар СПОРТ</h3><p class="muted">330 мл · вкус: ягодный микс. Для тренировки и активного дня.</p><p class="small"><b>Планируемый состав:</b> вода, кофеин, таурин, витамины группы B, витамин C, натуральные ягодные экстракты, без добавленного сахара.</p><button class="btn btn-line btn-sm js-pick" data-product="Энергетик: БакиБар СПОРТ">Предзаказать</button></article><article class="nf card can"><div class="can-top"><span class="status">Предзаказ · запуск партии</span><span class="age">18+</span></div><h3>БакиБар МЯГКИЙ СТАРТ</h3><p class="muted">330 мл · вкус: зелёный чай и мята. Мягче классического энергетика: кофеин только из зелёного чая.</p><p class="small"><b>Планируемый состав:</b> вода, экстракт зелёного чая, L-теанин, витамины группы B, натуральный экстракт мяты, без добавленного сахара.</p><button class="btn btn-line btn-sm js-pick" data-product="Энергетик: БакиБар МЯГКИЙ СТАРТ">Предзаказать</button></article></div>
+<p class="center"><a class="btn btn-gold" href="focus.html">Вся линейка и составы</a></p></div></section>
+
+<section class="sec" id="packaging"><div class="wrap">
+<span class="eyebrow">Концепты упаковки</span><h2>Выберите, в чём будет новая линейка</h2>
+<p class="lead">Четыре направления для батончика и банки «для мозга и фокуса». Голосуйте в форме предзаказа — победивший стиль пойдёт в первую партию.</p>
+<div class="pack-grid"><figure class="pack-card"><img src="images/packaging/bakibar-base.webp" alt="Концепт упаковки БакиБар: Базовый БакиБар — батончик и банка" loading="lazy" width="900" height="900"><figcaption><b>Базовый БакиБар</b><span>Бордо, золото и самовар — фирменный стиль</span></figcaption></figure><figure class="pack-card"><img src="images/packaging/focus-minimal.webp" alt="Концепт упаковки БакиБар: Минимализм «Фокус» — батончик и банка" loading="lazy" width="900" height="900"><figcaption><b>Минимализм «Фокус»</b><span>Белый и графит, много воздуха</span></figcaption></figure><figure class="pack-card"><img src="images/packaging/sport-bright.webp" alt="Концепт упаковки БакиБар: Яркий «Спорт» — батончик и банка" loading="lazy" width="900" height="900"><figcaption><b>Яркий «Спорт»</b><span>Лайм и фиолет, динамика</span></figcaption></figure><figure class="pack-card"><img src="images/packaging/retro.webp" alt="Концепт упаковки БакиБар: Ретро — батончик и банка" loading="lazy" width="900" height="900"><figcaption><b>Ретро</b><span>Плакат 60-х, крем и кирпич</span></figcaption></figure></div>
+<p class="muted small">Изображения — дизайн-концепты, не фото готового товара.</p></div></section>
+
+
+<section class="sec"><div class="wrap">
+<span class="eyebrow">Как работает предзаказ</span><h2>Три шага до первой партии</h2>
+<ol class="steps"><li><b>Оставьте заявку</b><span>Выберите вкус, количество и упаковку, которая нравится.</span></li><li><b>Мы подтверждаем</b><span>Пишем вам: состав, цена, дата партии. Без предоплаты на этом шаге.</span></li><li><b>Получаете свежую партию</b><span>Самовывоз в Самаре или доставка — договоримся.</span></li></ol>
+</div></section>
+
+<section class="sec sec-form" id="preorder"><div class="wrap form-grid">
+<div><span class="eyebrow">Предзаказ</span><h2>Оформить предзаказ</h2><p class="lead">Оставьте контакт — подтвердим состав, цену и дату партии. Предзаказ ни к чему не обязывает, оплата только после подтверждения.</p>
+<ul class="ticks"><li>Отвечаем в течение дня в Telegram или по телефону</li><li>Первая партия — в порядке очереди предзаказов</li><li>Энергетики продаём только с 18 лет</li></ul>
+<p class="muted">Удобнее написать сразу? <a href="https://t.me/barry63" target="_blank" rel="noopener">Telegram @barry63</a> · <a href="tel:+79264500383">+7 926 450 03 83</a></p></div>
+<form class="card form js-lead" data-kind="Предзаказ" novalidate>
+<div class="row2"><label>Имя<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Телефон или Telegram<input name="contact" required maxlength="120" autocomplete="tel" placeholder="+7… или @ник"></label></div>
+<div class="row2"><label>Позиция<select name="product" required><option value="" selected>Что хотите заказать?</option><option value="Классика: Макадамия">Классика · Макадамия — 210 ₽</option><option value="Классика: Фисташка и матча">Классика · Фисташка и матча — 210 ₽</option><option value="Классика: Паста Амосова">Классика · Паста Амосова — 210 ₽</option><option value="Классика: Марципан и инжир">Классика · Марципан и инжир — 210 ₽</option><option value="Батончик: ФОКУС · Матча и какао">Новинка · ФОКУС · Матча и какао</option><option value="Батончик: ЯСНОСТЬ · Грецкий орех и черника">Новинка · ЯСНОСТЬ · Грецкий орех и черника</option><option value="Батончик: ДЕДЛАЙН · Кофе и горький шоколад">Новинка · ДЕДЛАЙН · Кофе и горький шоколад</option><option value="Энергетик: БакиБар ФОКУС">Энергетик · БакиБар ФОКУС (18+)</option><option value="Энергетик: БакиБар СПОРТ">Энергетик · БакиБар СПОРТ (18+)</option><option value="Энергетик: БакиБар МЯГКИЙ СТАРТ">Энергетик · БакиБар МЯГКИЙ СТАРТ (18+)</option><option value="Набор-дегустация">Набор-дегустация: все вкусы</option></select></label>
+<label>Количество, шт.<input name="qty" type="number" min="1" max="500" value="5"></label></div>
+<fieldset class="packs"><legend>Какая упаковка нравится больше?</legend><div class="pack-row"><label class="pack-opt"><input type="radio" name="pack" value="Базовый БакиБар" checked><img src="images/packaging/bakibar-base.webp" alt="Базовый БакиБар" loading="lazy" width="120" height="120"><span>Базовый БакиБар</span></label><label class="pack-opt"><input type="radio" name="pack" value="Минимализм «Фокус»"><img src="images/packaging/focus-minimal.webp" alt="Минимализм «Фокус»" loading="lazy" width="120" height="120"><span>Минимализм «Фокус»</span></label><label class="pack-opt"><input type="radio" name="pack" value="Яркий «Спорт»"><img src="images/packaging/sport-bright.webp" alt="Яркий «Спорт»" loading="lazy" width="120" height="120"><span>Яркий «Спорт»</span></label><label class="pack-opt"><input type="radio" name="pack" value="Ретро"><img src="images/packaging/retro.webp" alt="Ретро" loading="lazy" width="120" height="120"><span>Ретро</span></label></div></fieldset>
+<label>Комментарий<textarea name="message" rows="3" maxlength="1500" placeholder="Город, удобный способ получения, пожелания"></textarea></label>
+<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="check"><input type="checkbox" name="consent" required> <span>Согласен(на) на обработку персональных данных по <a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
+<button class="btn btn-gold" type="submit">Отправить предзаказ</button>
+<p class="form-msg" role="status" aria-live="polite"></p>
+</form></div></section>
+
+
+<section class="sec"><div class="wrap narrow"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2><div class="faq"><details><summary>Это лекарство или БАД?</summary><p>Нет. Это обычные пищевые продукты: батончики из орехов, сухофруктов, какао и матчи, напитки с разрешёнными пищевыми компонентами (кофеин, L-теанин, таурин, витамины группы B). Мы не обещаем лечебного эффекта.</p></details><details><summary>Что значит «для мозга и фокуса»?</summary><p>Это идея линейки: перекус и напиток для учёбы, работы и тренировки — сытно, без сахарных скачков, с мягкой бодростью от кофеина и матчи там, где он есть. Эффект индивидуален.</p></details><details><summary>Когда будет товар?</summary><p>Новинки сейчас в статусе предзаказа: рецептуры дорабатываются с технологом, партию запускаем, когда наберётся первая очередь. Дату подтвердим лично каждому, кто оставил заявку.</p></details><details><summary>Кому нельзя энергетики?</summary><p>Напитки с кофеином не продаются лицам младше 18 лет и не рекомендуются беременным, кормящим и людям, чувствительным к кофеину. Классические батончики и «ЯСНОСТЬ» — без кофеина.</p></details><details><summary>Нужно ли платить за предзаказ?</summary><p>Нет. Предзаказ — это место в очереди. Оплата только после того, как мы подтвердим состав, цену и дату, по реквизитам ИП, на условиях <a href="offer.html">оферты</a>.</p></details></div></div></section>
 </main>
-<!-- Footer -->
-<footer class="bg-[#0a0a0a] text-gray-400 border-t border-white/5">
-<div class="w-full px-margin-mobile md:px-margin-desktop py-20 grid grid-cols-1 md:grid-cols-3 gap-16 max-w-container-max mx-auto">
-<div class="flex flex-col items-start gap-6">
-<a class="flex items-center gap-3 transition-transform hover:scale-105" href="index.html">
-<span class="font-display-lg text-headline-md md:text-display-lg text-white font-bold leading-none">БакиБар</span>
-</a>
-<p class="font-body-md text-sm leading-relaxed max-w-xs">Энергия природы в каждом кусочке. Натуральные батончики из самого сердца Самары.</p>
+<footer class="ftr"><div class="wrap ftr-grid">
+<div><a class="logo" href="index.html"><span class="logo-mark">Б</span><span>БАКИБАР</span></a>
+<p class="muted">Натуральные батончики ручной работы из Самары. Малые партии, честный состав.</p></div>
+<div><h4>Покупателям</h4><a href="catalog.html">Каталог</a><a href="focus.html">Для мозга и фокуса</a><a href="where-to-buy.html">Где купить</a><a href="delivery.html">Доставка и оплата</a></div>
+<div><h4>Документы</h4><a href="offer.html">Публичная оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="b2b.html">Партнёрам</a></div>
+<div><h4>Связаться</h4><a href="tel:+79264500383">+7 926 450 03 83</a><a href="mailto:bakibar@bk.ru">bakibar@bk.ru</a><a href="https://t.me/barry63" target="_blank" rel="noopener">Telegram @barry63</a></div>
 </div>
-<div class="flex flex-col gap-6 font-body-md">
-<h4 class="text-white font-bold uppercase tracking-widest text-xs">Контакты</h4>
-<div class="space-y-4">
-<a class="hover:text-white transition-colors flex items-center gap-3 group" href="tel:+79264500383">
-<span class="material-symbols-outlined text-[20px] text-primary-fixed group-hover:scale-110 transition-transform">phone</span>
-                    +79264500383
-                </a>
-<a class="hover:text-white transition-colors flex items-center gap-3 group" href="mailto:bakibar@bk.ru">
-<span class="material-symbols-outlined text-[20px] text-primary-fixed group-hover:scale-110 transition-transform">mail</span>
-                    bakibar@bk.ru
-                </a>
-<a class="hover:text-white transition-colors flex items-center gap-3 group" href="https://t.me/bakibar_">
-<span class="material-symbols-outlined text-[20px] text-primary-fixed group-hover:scale-110 transition-transform">alternate_email</span>
-                    @bakibar_
-                </a>
-</div>
-</div>
-<div class="flex flex-col md:items-end justify-end font-label-sm text-label-sm text-gray-600 gap-2"><p>© 2026 БакиБар. Самара.</p><p>Все права защищены.</p></div>
-</div>
+<div class="wrap ftr-bottom"><span>© 2026 БакиБар · ИП Сулейманов Айрат Юнусович · Самара</span><span>Не является лекарственным средством. Информация на сайте не является публичной офертой, кроме страницы «Публичная оферта».</span></div>
 </footer>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // Intersection Observer for Scroll Reveals
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    // Once animated, we don't need to observe it anymore
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        const revealElements = document.querySelectorAll('.reveal');
-        revealElements.forEach(el => observer.observe(el));
-
-        // Parallax effect for Hero Background
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const heroImage = document.querySelector('.hero-zoom');
-            if (heroImage) {
-                heroImage.style.transform = `scale(${1 + scrolled * 0.0001}) translateY(${scrolled * 0.1}px)`;
-            }
-        });
-
-        // Sticky Navbar background appearance
-        const nav = document.querySelector('nav');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                nav.classList.add('bg-[#121212]/90', 'backdrop-blur-md', 'shadow-xl');
-                nav.classList.remove('bg-transparent');
-            } else {
-                nav.classList.remove('bg-[#121212]/90', 'backdrop-blur-md', 'shadow-xl');
-                nav.classList.add('bg-transparent');
-            }
-        });
-    });
-</script>
-
-<!-- ═══ MOBILE MENU (injected) ═══ -->
-<div id="mobile-menu-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,10,10,0.97);flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(8px);">
-  <button id="mobile-menu-close" onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#fff;cursor:pointer;font-size:2rem;line-height:1;padding:.5rem;">✕</button>
-  <nav style="display:flex;flex-direction:column;align-items:center;gap:1.75rem;text-align:center;">
-    <a href="index.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Главная</a>
-    <a href="catalog.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Каталог</a>
-    <a href="about.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">О бренде</a>
-    <a href="b2b.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">B2B / Инвесторам</a>
-    <a href="sex.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Секс</a>
-    <a href="where-to-buy.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Где купить</a>
-    <a href="contacts.html" onclick="closeMobileMenu()" style="color:#fff;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.9">Контакты</a>
-  </nav>
-</div>
-<script>
-  function openMobileMenu() {
-    var m = document.getElementById('mobile-menu-overlay');
-    m.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMobileMenu() {
-    var m = document.getElementById('mobile-menu-overlay');
-    m.style.display = 'none';
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeMobileMenu();
-  });
-  // Wire up ALL possible hamburger triggers
-  document.addEventListener('DOMContentLoaded', function() {
-    var triggers = document.querySelectorAll('[data-mobile-menu-btn], #mobile-menu-btn, .mobile-menu-btn');
-    triggers.forEach(function(t) { t.addEventListener('click', openMobileMenu); });
-  });
-</script>
+<script>window.BAKIBAR_ENDPOINT='https://airat-studio.vercel.app/api/lead';</script>
+<script src="assets/js/site.js?v=3" defer></script>
 </body></html>
